@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Public+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0;font-family:'Public Sans',system-ui,sans-serif;color:#15263b;background:#f4f1ea;-webkit-font-smoothing:antialiased;}
+  ::selection{background:#c6a24c;color:#0a1d33;}
+  @keyframes scFade{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
+</style>
+</helmet>
+
+<div style="overflow-x:hidden;">
+
+<header style="position:sticky;top:0;z-index:60;background:#0a1d33;border-bottom:1px solid rgba(198,162,76,.30);">
+  <div style="max-width:1200px;margin:0 auto;padding:0 28px;height:74px;display:flex;align-items:center;justify-content:space-between;gap:20px;">
+    <div onClick="{{ goHome }}" style="display:flex;align-items:center;gap:13px;cursor:pointer;">
+      <span style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:30px;line-height:1;color:#c6a24c;text-shadow:0 0 14px rgba(216,183,94,.55);">∞</span>
+      <div style="line-height:1;">
+        <div style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:23px;letter-spacing:.20em;color:#fff;text-transform:uppercase;">SIGMA</div>
+        <div style="font-size:10px;letter-spacing:.22em;color:#c6a24c;text-transform:uppercase;margin-top:4px;">{{ tagline }}</div>
+      </div>
+    </div>
+    <nav style="display:flex;align-items:center;gap:4px;">
+      <button onClick="{{ goCursos }}" style="background:none;border:none;cursor:pointer;font-family:'Public Sans';font-weight:600;font-size:13.5px;letter-spacing:.03em;color:#cdd7e2;padding:9px 14px;border-radius:6px;" style-hover="background:rgba(255,255,255,.07);color:#fff;">Cursos</button>
+      <button onClick="{{ goInstrutorPage }}" style="background:none;border:none;cursor:pointer;font-family:'Public Sans';font-weight:600;font-size:13.5px;letter-spacing:.03em;color:{{ navInstrutorColor }};padding:9px 14px;border-radius:6px;" style-hover="background:rgba(255,255,255,.07);color:#fff;">O Instrutor</button>
+      <button onClick="{{ goCadastro }}" style="background:none;border:none;cursor:pointer;font-family:'Public Sans';font-weight:600;font-size:13.5px;letter-spacing:.03em;color:#cdd7e2;padding:9px 14px;border-radius:6px;" style-hover="background:rgba(255,255,255,.07);color:#fff;">Orçamento</button>
+      <a href="{{ waLink }}" target="_blank" style="margin-left:10px;display:inline-flex;align-items:center;gap:8px;background:#c6a24c;color:#0a1d33;text-decoration:none;font-weight:700;font-size:13.5px;letter-spacing:.02em;padding:11px 18px;border-radius:7px;" style-hover="background:#d8b75e;">WhatsApp</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ============================================================ HOME ============================================================ -->
+<sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+<div>
+
+<!-- HERO A -->
+<section data-screen-label="Home" style="position:relative;background:radial-gradient(120% 90% at 50% -10%,#163a60 0%,#0c2342 45%,#081a30 100%);overflow:hidden;">
+  <div style="position:absolute;inset:0;background-image:repeating-linear-gradient(115deg,rgba(255,255,255,.02) 0 2px,transparent 2px 9px);pointer-events:none;"></div>
+  <div style="position:relative;max-width:920px;margin:0 auto;text-align:center;padding:88px 28px 70px;">
+    <div style="display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(198,162,76,.5);border-radius:30px;padding:7px 16px;margin-bottom:26px;">
+      <span style="width:7px;height:7px;border-radius:50%;background:#c6a24c;"></span>
+      <span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.18em;color:#e6cd8f;text-transform:uppercase;">Treinamento profissional em segurança</span>
+    </div>
+    <h1 style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:62px;line-height:1.02;letter-spacing:.005em;color:#fff;margin:0 0 22px;text-wrap:balance;">Cursos de segurança que protegem <span style="color:#c6a24c;">vidas e empresas</span></h1>
+    <p style="font-size:18.5px;line-height:1.6;color:#bccadb;max-width:660px;margin:0 auto 34px;text-wrap:pretty;">Brigada de incêndio, guarda-vidas e Normas Regulamentadoras — turmas online ou presenciais, com instrutor que viveu o resgate na prática.</p>
+    <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;">
+      <button onClick="{{ goCursos }}" style="background:#c6a24c;color:#0a1d33;border:none;cursor:pointer;font-weight:700;font-size:15px;padding:15px 28px;border-radius:8px;" style-hover="background:#d8b75e;">Ver cursos</button>
+      <a href="{{ waLink }}" target="_blank" style="background:rgba(255,255,255,.06);color:#fff;border:1px solid rgba(255,255,255,.28);text-decoration:none;font-weight:700;font-size:15px;padding:15px 28px;border-radius:8px;display:inline-flex;align-items:center;" style-hover="background:rgba(255,255,255,.12);">Solicitar orçamento</a>
+    </div>
+  </div>
+  <div style="border-top:1px solid rgba(255,255,255,.1);background:rgba(0,0,0,.18);">
+    <div style="max-width:1200px;margin:0 auto;padding:18px 28px;display:flex;gap:14px 30px;flex-wrap:wrap;align-items:center;justify-content:center;">
+      <span style="font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:.1em;color:#d9c79a;text-transform:uppercase;">Bombeiro Militar</span>
+      <span style="width:5px;height:5px;border-radius:50%;background:#c6a24c;"></span>
+      <span style="font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:.1em;color:#d9c79a;text-transform:uppercase;">Engenheiro Eletricista · CREA</span>
+      <span style="width:5px;height:5px;border-radius:50%;background:#c6a24c;"></span>
+      <span style="font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:.1em;color:#d9c79a;text-transform:uppercase;">Online ou presencial</span>
+    </div>
+  </div>
+</section>
+
+<!-- DESTAQUE DOS DOIS CURSOS PRINCIPAIS -->
+<section id="cursos" data-screen-label="Cursos" style="max-width:1200px;margin:0 auto;padding:84px 28px 30px;">
+  <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:40px;">
+    <div>
+      <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.2em;color:#9a7c2f;text-transform:uppercase;margin-bottom:14px;">Nossos cursos</div>
+      <h2 style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:46px;line-height:1;color:#0f2a47;margin:0;">Capacitação para empresas e profissionais</h2>
+    </div>
+    <p style="font-size:15px;line-height:1.6;color:#5d6b7c;max-width:340px;margin:0;text-wrap:pretty;">Turmas <strong style="color:#15263b;">online</strong> ou <strong style="color:#15263b;">presenciais</strong>. Conteúdo conforme a legislação vigente, com prática supervisionada.</p>
+  </div>
+
+  <!-- dois cursos em destaque -->
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-bottom:22px;">
+    <sc-for list="{{ featured }}" as="course" hint-placeholder-count="2">
+      <div style="position:relative;background:linear-gradient(150deg,#0f2a47,#0a1d33);border:2px solid #2f6db0;border-radius:16px;padding:30px;overflow:hidden;display:flex;flex-direction:column;gap:16px;transition:transform .18s,box-shadow .18s,border-color .18s;" style-hover="transform:translateY(-4px);box-shadow:0 20px 44px rgba(10,29,51,.28);border-color:#4d8fd6;">
+        <div style="position:absolute;top:-30px;right:-10px;font-family:'Barlow Condensed';font-weight:800;font-size:150px;line-height:1;color:rgba(198,162,76,.10);">{{ course.code }}</div>
+        <div style="position:relative;display:flex;align-items:center;gap:12px;">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.14em;color:#0a1d33;text-transform:uppercase;background:#c6a24c;padding:5px 11px;border-radius:20px;font-weight:700;">Destaque</span>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.08em;color:#9fb0c4;text-transform:uppercase;border:1px solid rgba(255,255,255,.2);padding:5px 10px;border-radius:20px;">{{ course.mode }}</span>
+        </div>
+        <div style="position:relative;">
+          <h3 style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:34px;line-height:1.0;color:#fff;margin:0 0 5px;">{{ course.title }}</h3>
+          <div style="font-size:14px;font-weight:600;color:#e6cd8f;">{{ course.subtitle }}</div>
+        </div>
+        <p style="position:relative;font-size:15px;line-height:1.62;color:#bccadb;margin:0;flex:1;text-wrap:pretty;">{{ course.desc }}</p>
+        <a href="{{ course.waLink }}" target="_blank" style="position:relative;margin-top:4px;align-self:flex-start;background:#c6a24c;color:#0a1d33;text-decoration:none;font-weight:700;font-size:14.5px;padding:13px 22px;border-radius:8px;display:inline-flex;align-items:center;gap:8px;" style-hover="background:#d8b75e;">Solicitar orçamento <span>→</span></a>
+      </div>
+    </sc-for>
+  </div>
+
+  <!-- demais cursos -->
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:22px;">
+    <sc-for list="{{ rest }}" as="course" hint-placeholder-count="3">
+      <div style="background:#fff;border:2px solid #1f4e79;border-radius:14px;padding:26px;display:flex;flex-direction:column;gap:16px;transition:transform .18s,box-shadow .18s,border-color .18s;" style-hover="transform:translateY(-4px);box-shadow:0 16px 34px rgba(15,42,71,.14);border-color:#2f6db0;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+          <div style="display:inline-flex;align-items:center;justify-content:center;min-width:56px;height:50px;padding:0 12px;background:linear-gradient(#163a60,#0f2a47);border:1.5px solid #c6a24c;border-radius:9px;">
+            <span style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:18px;color:#e6cd8f;letter-spacing:.02em;">{{ course.code }}</span>
+          </div>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.08em;color:#7a869a;text-transform:uppercase;background:#f4f1ea;border:1px solid #e7e0d2;padding:5px 10px;border-radius:20px;">{{ course.mode }}</span>
+        </div>
+        <div>
+          <h3 style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:26px;line-height:1.05;color:#0f2a47;margin:0 0 4px;">{{ course.title }}</h3>
+          <div style="font-size:13.5px;font-weight:600;color:#9a7c2f;">{{ course.subtitle }}</div>
+        </div>
+        <p style="font-size:14.5px;line-height:1.62;color:#5d6b7c;margin:0;flex:1;text-wrap:pretty;">{{ course.desc }}</p>
+        <a href="{{ course.waLink }}" target="_blank" style="margin-top:4px;background:#0f2a47;color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:13px 18px;border-radius:8px;display:flex;align-items:center;justify-content:center;gap:8px;" style-hover="background:#163a60;">Solicitar orçamento <span style="color:#c6a24c;">→</span></a>
+      </div>
+    </sc-for>
+  </div>
+</section>
+
+<!-- ORÇAMENTO -->
+<section id="cadastro" data-screen-label="Orçamento" style="background:#f4f1ea;">
+  <div style="max-width:1080px;margin:0 auto;padding:84px 28px;display:grid;grid-template-columns:1fr 1.05fr;gap:54px;align-items:center;">
+    <div>
+      <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.2em;color:#9a7c2f;text-transform:uppercase;margin-bottom:16px;">Orçamento</div>
+      <h2 style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:46px;line-height:1.0;color:#0f2a47;margin:0 0 18px;">Solicite seu orçamento sem compromisso</h2>
+      <p style="font-size:16px;line-height:1.66;color:#46566a;margin:0;text-wrap:pretty;">Fale direto comigo no WhatsApp, conte qual curso você precisa — para você ou para sua equipe — e receba valores e datas. Atendemos empresas e profissionais, online ou presencial.</p>
+    </div>
+    <div style="background:linear-gradient(150deg,#0f2a47,#0a1d33);border:2px solid #2f6db0;border-radius:16px;padding:42px 34px;box-shadow:0 14px 34px rgba(15,42,71,.12);text-align:center;">
+      <span style="font-family:'Barlow Condensed';font-weight:800;font-size:36px;color:#c6a24c;line-height:1;text-shadow:0 0 12px rgba(216,183,94,.5);">∞</span>
+      <h3 style="font-family:'Barlow Condensed';font-weight:800;font-size:30px;color:#fff;margin:14px 0 10px;line-height:1.05;">Atendimento direto no WhatsApp</h3>
+      <p style="font-size:15px;line-height:1.6;color:#bccadb;margin:0 0 26px;text-wrap:pretty;">Resposta rápida e orçamento personalizado conforme a sua necessidade.</p>
+      <a href="{{ waLink }}" target="_blank" style="display:inline-flex;align-items:center;gap:10px;background:#c6a24c;color:#0a1d33;text-decoration:none;font-weight:700;font-size:16px;padding:16px 30px;border-radius:9px;" style-hover="background:#d8b75e;">Solicitar orçamento</a>
+      <div style="font-size:14.5px;color:#9fb0c4;margin-top:18px;">{{ waDisplay }}</div>
+    </div>
+  </div>
+</section>
+
+</div>
+</sc-if>
+
+<!-- ============================================================ PÁGINA DO INSTRUTOR ============================================================ -->
+<sc-if value="{{ isInstrutor }}">
+<div data-screen-label="O Instrutor" style="animation:scFade .35s ease;">
+  <!-- banner com foto -->
+  <section style="position:relative;background:#0a1d33;">
+    <div style="position:relative;width:100%;aspect-ratio:24/9;max-height:560px;overflow:hidden;">
+      <img src="images/instrutor.png" alt="Instrutor Sigma" style="width:100%;height:100%;object-fit:cover;object-position:center 30%;display:block;"/>
+      <div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,26,48,.78) 0%,rgba(8,26,48,.35) 42%,rgba(8,26,48,0) 70%);"></div>
+      <div style="position:absolute;left:0;bottom:0;padding:40px 28px;max-width:1140px;margin:0 auto;left:50%;transform:translateX(-50%);width:100%;">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.22em;color:#e6cd8f;text-transform:uppercase;margin-bottom:14px;">O Instrutor · Sigma ∞</div>
+        <h1 style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:56px;line-height:1.0;color:#fff;margin:0;max-width:620px;text-wrap:balance;">Resgate na prática,<br>engenharia na técnica</h1>
+      </div>
+    </div>
+  </section>
+
+  <section style="max-width:920px;margin:0 auto;padding:70px 28px 30px;">
+    <p style="font-size:19px;line-height:1.68;color:#2a3a4e;margin:0 0 26px;text-wrap:pretty;">Bombeiro Militar com atuação real em prevenção, combate a incêndio e salvamento, e Engenheiro Eletricista responsável por segurança em instalações elétricas. Essa combinação coloca cada aula exatamente entre o que se vive no campo e o que a norma exige.</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;margin:36px 0 10px;">
+      <div style="background:#fff;border:1px solid #e7e0d2;border-radius:13px;padding:22px;">
+        <div style="font-family:'Barlow Condensed';font-weight:800;font-size:21px;color:#0f2a47;line-height:1.05;margin-bottom:8px;">Bombeiro Militar</div>
+        <p style="font-size:14px;line-height:1.55;color:#5d6b7c;margin:0;">Experiência operacional em emergências, combate a incêndio e salvamento.</p>
+      </div>
+      <div style="background:#fff;border:1px solid #e7e0d2;border-radius:13px;padding:22px;">
+        <div style="font-family:'Barlow Condensed';font-weight:800;font-size:21px;color:#0f2a47;line-height:1.05;margin-bottom:8px;">Eng. Eletricista</div>
+        <p style="font-size:14px;line-height:1.55;color:#5d6b7c;margin:0;">Registro no CREA e domínio técnico de NR-10 e segurança elétrica.</p>
+      </div>
+      <div style="background:#fff;border:1px solid #e7e0d2;border-radius:13px;padding:22px;">
+        <div style="font-family:'Barlow Condensed';font-weight:800;font-size:21px;color:#0f2a47;line-height:1.05;margin-bottom:8px;">Instrutor</div>
+        <p style="font-size:14px;line-height:1.55;color:#5d6b7c;margin:0;">Turmas para empresas e profissionais, online e presencial.</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="max-width:920px;margin:0 auto;padding:20px 28px 80px;">
+    <div style="background:linear-gradient(150deg,#0f2a47,#0a1d33);border:1px solid #1d3f63;border-radius:16px;padding:34px;display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap;">
+      <div style="flex:1;min-width:260px;">
+        <h3 style="font-family:'Barlow Condensed';font-weight:800;font-size:30px;color:#fff;margin:0 0 8px;line-height:1.05;">Quer treinar sua equipe ou se certificar?</h3>
+        <p style="font-size:15px;line-height:1.6;color:#bccadb;margin:0;text-wrap:pretty;">Fale comigo no WhatsApp ou cadastre-se para ser avisado das próximas turmas.</p>
+      </div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;">
+        <a href="{{ waLink }}" target="_blank" style="background:#c6a24c;color:#0a1d33;text-decoration:none;font-weight:700;font-size:14.5px;padding:14px 22px;border-radius:8px;" style-hover="background:#d8b75e;">WhatsApp</a>
+        <button onClick="{{ goCadastroFromInstrutor }}" style="background:rgba(255,255,255,.07);color:#fff;border:1px solid rgba(255,255,255,.28);cursor:pointer;font-weight:700;font-size:14.5px;padding:14px 22px;border-radius:8px;" style-hover="background:rgba(255,255,255,.14);">Ver cursos</button>
+      </div>
+    </div>
+  </section>
+</div>
+</sc-if>
+
+<!-- ============================================================ RODAPÉ (compartilhado) ============================================================ -->
+<section data-screen-label="Contato" style="background:#081a30;border-top:1px solid rgba(198,162,76,.25);">
+  <div style="max-width:1140px;margin:0 auto;padding:64px 28px 30px;">
+    <div style="display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;align-items:start;">
+      <div>
+        <div style="display:flex;align-items:center;gap:11px;margin-bottom:18px;">
+          <span style="font-family:'Barlow Condensed';font-weight:800;font-size:26px;color:#c6a24c;line-height:1;text-shadow:0 0 12px rgba(216,183,94,.5);">∞</span>
+          <div style="font-family:'Barlow Condensed';font-weight:800;font-size:22px;letter-spacing:.18em;color:#fff;text-transform:uppercase;">SIGMA</div>
+        </div>
+        <p style="font-size:14.5px;line-height:1.65;color:#9fb0c4;max-width:340px;margin:0;text-wrap:pretty;">Treinamentos em segurança — brigada, guarda-vidas e Normas Regulamentadoras. Conduzidos por Bombeiro Militar e Engenheiro Eletricista.</p>
+      </div>
+      <div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.16em;color:#c6a24c;text-transform:uppercase;margin-bottom:16px;">Navegação</div>
+        <div style="display:flex;flex-direction:column;gap:11px;">
+          <button onClick="{{ goCursos }}" style="text-align:left;background:none;border:none;cursor:pointer;font-family:'Public Sans';font-size:14.5px;color:#cdd7e2;padding:0;" style-hover="color:#fff;">Cursos</button>
+          <button onClick="{{ goInstrutorPage }}" style="text-align:left;background:none;border:none;cursor:pointer;font-family:'Public Sans';font-size:14.5px;color:#cdd7e2;padding:0;" style-hover="color:#fff;">O Instrutor</button>
+          <button onClick="{{ goCadastro }}" style="text-align:left;background:none;border:none;cursor:pointer;font-family:'Public Sans';font-size:14.5px;color:#cdd7e2;padding:0;" style-hover="color:#fff;">Orçamento</button>
+        </div>
+      </div>
+      <div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.16em;color:#c6a24c;text-transform:uppercase;margin-bottom:16px;">Contato</div>
+        <a href="{{ waLink }}" target="_blank" style="display:inline-flex;align-items:center;gap:9px;background:#c6a24c;color:#0a1d33;text-decoration:none;font-weight:700;font-size:14.5px;padding:12px 18px;border-radius:8px;margin-bottom:14px;" style-hover="background:#d8b75e;">Falar no WhatsApp</a>
+        <div style="font-size:14.5px;color:#cdd7e2;">{{ waDisplay }}</div>
+      </div>
+    </div>
+    <div style="border-top:1px solid rgba(255,255,255,.1);margin-top:40px;padding-top:22px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;">
+      <span style="font-size:12.5px;color:#7e8fa3;">© {{ year }} Sigma — Treinamento & Segurança. Todos os direitos reservados.</span>
+      <span style="font-size:12.5px;color:#7e8fa3;">Cursos online e presenciais.</span>
+    </div>
+  </div>
+</section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1200,&quot;height&quot;:900},&quot;tagline&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Treinamento &amp; Segurança&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;whatsapp&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;49999385365&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
+class Component extends DCLogic {
+  state = {
+    view: 'home',
+    name: '', email: '', phone: '', interest: '',
+    sending: false, sent: false, error: ''
+  };
+
+  notifyEmail = '99385365lucas@gmail.com';
+
+  scrollToId(id, offset) {
+    const el = document.getElementById(id);
+    if (el) {
+      const top = el.getBoundingClientRect().top + window.pageYOffset - (offset || 74);
+      window.scrollTo({ top, behavior: 'smooth' });
+    }
+  }
+
+  goToCursos() {
+    if (this.state.view !== 'home') {
+      this.setState({ view: 'home' });
+      setTimeout(() => this.scrollToId('cursos', 74), 60);
+    } else {
+      this.scrollToId('cursos', 74);
+    }
+  }
+
+  goToCadastro() {
+    if (this.state.view !== 'home') {
+      this.setState({ view: 'home' });
+      setTimeout(() => this.scrollToId('cadastro', 74), 60);
+    } else {
+      this.scrollToId('cadastro', 74);
+    }
+  }
+
+  pick(course) {
+    this.setState({ interest: course, view: 'home' });
+    setTimeout(() => this.scrollToId('cadastro', 74), 60);
+  }
+
+  async submit(e) {
+    e.preventDefault();
+    if (this.state.sending) return;
+    if (!this.state.name.trim() || !this.state.email.trim()) {
+      this.setState({ error: 'Por favor, preencha nome e e-mail.' });
+      return;
+    }
+    this.setState({ sending: true, error: '' });
+    const payload = {
+      Nome: this.state.name,
+      Email: this.state.email,
+      Telefone: this.state.phone || '(não informado)',
+      'Curso de interesse': this.state.interest || 'Não especificado',
+      _subject: 'Novo cadastro - aviso de turma (Sigma)',
+      _template: 'table'
+    };
+    try {
+      const prev = JSON.parse(localStorage.getItem('cursos_leads') || '[]');
+      prev.push({ ...payload, at: new Date().toISOString() });
+      localStorage.setItem('cursos_leads', JSON.stringify(prev));
+    } catch (e2) {}
+    try {
+      await fetch('https://formsubmit.co/ajax/' + this.notifyEmail, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+    } catch (err) { /* salvo localmente como backup */ }
+    this.setState({ sending: false, sent: true });
+  }
+
+  renderVals() {
+    const all = [
+      { code: 'BRG', title: 'Brigada de Incêndio', subtitle: 'Brigadista Orgânico ou Particular', mode: 'Online · Presencial', desc: 'Prevenção, combate a princípios de incêndio, abandono de área e primeiros socorros — formação de brigadista conforme a legislação vigente.' },
+      { code: 'NR-10', title: 'NR-10', subtitle: 'Segurança em Instalações Elétricas', mode: 'Online · Presencial', desc: 'Riscos elétricos, medidas de controle e procedimentos seguros — ministrado por engenheiro eletricista com registro no CREA.' },
+      { code: 'GV', title: 'Guarda-Vidas', subtitle: 'Vigilância e Prevenção Aquática', mode: 'Presencial', desc: 'Formação de guarda-vidas: prevenção, vigilância e atendimento pré-hospitalar para piscinas, clubes e eventos.' },
+      { code: 'NR-01', title: 'NR-01', subtitle: 'Disposições Gerais e GRO', mode: 'Online · Presencial', desc: 'Gerenciamento de Riscos Ocupacionais, responsabilidades e capacitação básica em segurança do trabalho.' },
+      { code: 'NR-17', title: 'NR-17', subtitle: 'Ergonomia', mode: 'Online · Presencial', desc: 'Adaptação das condições de trabalho ao trabalhador: posto, mobiliário, ritmo e organização do trabalho.' }
+    ];
+
+    const digits = (this.props.whatsapp || '49999385365').replace(/\D/g, '');
+    const waBase = 'https://wa.me/55' + digits;
+    const waFor = (txt) => waBase + '?text=' + encodeURIComponent(txt);
+    const courses = all.map(c => ({ ...c, waLink: waFor('Olá! Gostaria de um orçamento para o curso de ' + c.title + '. Pode me passar valores e datas?') }));
+
+    return {
+      tagline: this.props.tagline || 'Treinamento & Segurança',
+      waLink: waFor('Olá! Gostaria de solicitar um orçamento dos cursos Sigma.'),
+      waDisplay: '(49) 9 9938-5365',
+      year: new Date().getFullYear(),
+
+      featured: courses.slice(0, 2),
+      rest: courses.slice(2),
+
+      isHome: this.state.view === 'home',
+      isInstrutor: this.state.view === 'instrutor',
+      navInstrutorColor: this.state.view === 'instrutor' ? '#c6a24c' : '#cdd7e2',
+
+      goHome: () => { this.setState({ view: 'home' }); window.scrollTo({ top: 0, behavior: 'smooth' }); },
+      goInstrutorPage: () => { this.setState({ view: 'instrutor' }); window.scrollTo({ top: 0, behavior: 'smooth' }); },
+      goCursos: () => this.goToCursos(),
+      goCadastro: () => this.goToCadastro(),
+      goCadastroFromInstrutor: () => this.goToCursos(),
+
+      name: this.state.name, email: this.state.email, phone: this.state.phone, interest: this.state.interest,
+      onName: (e) => this.setState({ name: e.target.value }),
+      onEmail: (e) => this.setState({ email: e.target.value }),
+      onPhone: (e) => this.setState({ phone: e.target.value }),
+      onInterest: (e) => this.setState({ interest: e.target.value }),
+      onSubmit: (e) => this.submit(e),
+      sending: this.state.sending,
+      sent: this.state.sent,
+      notSent: !this.state.sent,
+      error: this.state.error,
+      submitLabel: this.state.sending ? 'Enviando...' : 'Quero ser avisado'
+    };
+  }
+}
+</script>
+</body>
+</html>
